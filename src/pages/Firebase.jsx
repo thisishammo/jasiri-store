@@ -7,23 +7,25 @@ import { getFirestore } from 'firebase/firestore'
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Firebase configuration — prefer Vite env vars (create a `.env` at project root)
-// Example `.env` entries (restart dev server after adding):
-// VITE_FIREBASE_API_KEY=...
-// VITE_FIREBASE_AUTH_DOMAIN=...
-// VITE_FIREBASE_PROJECT_ID=...
-// VITE_FIREBASE_STORAGE_BUCKET=...
-// VITE_FIREBASE_MESSAGING_SENDER_ID=...
-// VITE_FIREBASE_APP_ID=...
-// VITE_FIREBASE_MEASUREMENT_ID=...
+// You can store a local copy at `env/firebaseConfig.js` (ignored) using the
+// `env/firebaseConfig.example.js` template.
+
+let localConfig = {};
+try {
+  const mod = await import('../../env/firebaseConfig.js');
+  localConfig = mod.default || {};
+} catch (e) {
+  localConfig = {};
+}
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAKCPtamxcbznf35mI1qlGarW1GrBinqzU",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "e-commerce-fd4af.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "e-commerce-fd4af",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "e-commerce-fd4af.firebasestorage.app",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "420965529510",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:420965529510:web:de643989326ca36f9e8167",
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-KEW2YGKQW3",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || localConfig.apiKey || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || localConfig.authDomain || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || localConfig.projectId || "",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || localConfig.storageBucket || "",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || localConfig.messagingSenderId || "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || localConfig.appId || "",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || localConfig.measurementId || "",
 };
 
 // Initialize Firebase
