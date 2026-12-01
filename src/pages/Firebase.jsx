@@ -12,7 +12,7 @@ import { getFirestore } from 'firebase/firestore'
 
 let localConfig = {};
 try {
-  const mod = await import('../../env/firebaseConfig.js');
+  const mod = "";
   localConfig = mod.default || {};
 } catch (e) {
   localConfig = {};
